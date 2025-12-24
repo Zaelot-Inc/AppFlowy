@@ -1,0 +1,40 @@
+# AWS Configuration
+aws_region  = "us-east-1"
+environment = "dev"
+project_name = "appflowy"
+
+# EC2 Configuration
+ec2_instance_type = "t3.medium"
+# ec2_key_pair_name = "my-key-pair"  # Optional: SSH key pair name
+# ec2_ami_id = ""  # Optional: Custom AMI ID, defaults to latest Amazon Linux 2023
+
+# RDS Configuration
+rds_instance_class      = "db.t3.micro"
+rds_engine_version       = "15.4"
+rds_allocated_storage    = 20
+rds_max_allocated_storage = 100
+rds_database_name        = "appflowy"
+rds_backup_retention_period = 7
+rds_backup_window        = "03:00-04:00"
+rds_maintenance_window   = "mon:04:00-mon:05:00"
+
+# Security Group Configuration
+# Restrict these in production!
+allowed_cidr_blocks     = ["0.0.0.0/0"]  # HTTP/HTTPS access
+allowed_ssh_cidr_blocks = ["0.0.0.0/0"]  # SSH access - restrict to your IP!
+
+# SSM Parameter Store Configuration
+ssm_parameter_prefix = "/appflowy"
+
+# AppFlowy Cloud Configuration (optional - only if using cloud mode)
+# appflowy_cloud_url  = "https://api.appflowy.io"
+# appflowy_ws_url     = "wss://ws.appflowy.io"
+# appflowy_gotrue_url = "https://gotrue.appflowy.io"
+
+# AWS Credentials (optional - only if using DynamoDB)
+# aws_access_key_id     = ""
+# aws_secret_access_key = ""
+
+# Sentry DSN (optional)
+# sentry_dsn = ""
+
