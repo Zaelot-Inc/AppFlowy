@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  appflowy:
+    image: appflowy/appflowy:latest
+    container_name: appflowy
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Database connection
+      - DATABASE_URL=postgresql://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@${DATABASE_HOST}:${DATABASE_PORT}/${DATABASE_NAME}
+      # AppFlowy Cloud URLs (if configured)
+      - APPFLOWY_CLOUD_URL=${APPFLOWY_CLOUD_URL:-}
+      - APPFLOWY_CLOUD_WS_BASE_URL=${APPFLOWY_CLOUD_WS_BASE_URL:-}
+      - APPFLOWY_CLOUD_GOTRUE_URL=${APPFLOWY_CLOUD_GOTRUE_URL:-}
+      # AWS Configuration (if using DynamoDB)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      # Sentry (optional)
+      - SENTRY_DSN=${SENTRY_DSN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - appflowy_data:/app/data
+      - appflowy_config:/app/config
+    networks:
+      - appflowy_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  appflowy_data:
+    driver: local
+  appflowy_config:
+    driver: local
+
+networks:
+  appflowy_network:
+    driver: bridge
